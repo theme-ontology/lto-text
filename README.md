@@ -1,6 +1,6 @@
 # LTO Text
 
-A Sublime Text package for `.st.txt` and `.th.txt` LTO files.
+A Sublime Text package for `.st.txt` and `.th.txt` Literary Theme Ontology text files.
 
 ## Included files
 

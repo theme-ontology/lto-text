@@ -1,5 +1,7 @@
 {
-    "color_scheme": "Packages/User/LTO Text.sublime-color-scheme",
+    "color_scheme": "auto",
+    "light_color_scheme": "Packages/User/LTO Text (Light).sublime-color-scheme",
+    "dark_color_scheme": "Packages/User/LTO Text (Dark).sublime-color-scheme",
     "word_wrap": true,
     "wrap_width": 0,
     "spell_check": true,

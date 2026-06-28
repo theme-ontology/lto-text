@@ -1,0 +1,132 @@
+{
+    "name": "LTO Text (Light)",
+    "author": "Paul S. and Mikael O., based on Aethra by Pavel Vlasikhin",
+    "variables": {
+        "black": "#444444",
+        "blue": "#3a6a9a",
+        "blue2": "#7aa0c8",
+        "blue3": "#bcd2e5",
+        "blue4": "#e1eaf3",
+        "green": "#3a9a70",
+        "grey": "#999999",
+        "orange": "#d68245",
+        "red": "#b83333",
+        "white": "#fafafa",
+        "purple": "#8064a2"
+    },
+    "globals": {
+        "foreground": "var(black)",
+        "background": "var(white)",
+        "caret": "var(black)",
+        "line_highlight": "color(var(grey) alpha(0.1))",
+        "selection": "var(blue4)",
+        "selection_border": "var(blue3)",
+        "inactive_selection": "color(var(blue4) alpha(0.6))",
+        "misspelling": "var(red)",
+        "shadow": "color(var(grey) alpha(0.3))",
+        "active_guide": "var(blue2)",
+        "stack_guide": "color(var(blue2) alpha(0.5))",
+        "highlight": "var(orange)",
+        "find_highlight_foreground": "var(white)",
+        "find_highlight": "var(orange)",
+        "brackets_options": "bold",
+        "brackets_foreground": "var(blue2)",
+        "bracket_contents_options": "bold",
+        "bracket_contents_foreground": "var(blue2)"
+    },
+    "rules": [
+        {
+            "name": "Comment",
+            "scope": "comment, punctuation.definition.comment",
+            "foreground": "var(grey)",
+            "font_style": "italic"
+        },
+        {
+            "name": "String",
+            "scope": "string - string.regexp",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "Number",
+            "scope": "constant.numeric",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "Keyword",
+            "scope": "keyword - keyword.operator, keyword.operator.word",
+            "foreground": "var(red)"
+        },
+        {
+            "name": "Entity name",
+            "scope": "entity.name",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "Variable parameter",
+            "scope": "variable.parameter",
+            "foreground": "var(orange)",
+            "font_style": "italic"
+        },
+        {
+            "name": "Invalid",
+            "scope": "invalid",
+            "foreground": "var(white)",
+            "background": "var(red)"
+        },
+        {
+            "name": "LTO collection",
+            "scope": "entity.name.collection.ltotext",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "LTO story entry",
+            "scope": "entity.name.story.ltotext",
+            "foreground": "var(green)"
+        },
+        {
+            "name": "LTO theme section",
+            "scope": "markup.heading.theme-section.ltotext",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "LTO section",
+            "scope": "keyword.control.section.ltotext",
+            "foreground": "var(red)"
+        },
+        {
+            "name": "LTO theme name",
+            "scope": "entity.name.theme.ltotext",
+            "foreground": "var(purple)"
+        },
+        {
+            "name": "LTO description",
+            "scope": "comment.block.description.ltotext",
+            "foreground": "var(grey)"
+        },
+        {
+            "name": "LTO rating",
+            "scope": "constant.numeric.rating.ltotext",
+            "foreground": "var(blue)"
+        },
+        {
+            "name": "LTO reviewer tag",
+            "scope": "variable.parameter.reviewer.ltotext",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "LTO link",
+            "scope": "markup.underline.link.ltotext",
+            "foreground": "var(blue2)"
+        },
+        {
+            "name": "LTO bracket punctuation",
+            "scope": "punctuation.definition.description.ltotext",
+            "foreground": "var(blue2)"
+        },
+        {
+            "name": "LTO separator",
+            "scope": "meta.separator.ltotext",
+            "foreground": "var(grey)"
+        }
+    ]
+}

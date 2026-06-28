@@ -1,0 +1,9 @@
+{
+    "color_scheme": "Packages/User/LTO Text.sublime-color-scheme",
+    "word_wrap": true,
+    "wrap_width": 0,
+    "spell_check": true,
+    "rulers": [78],
+    "tab_size": 4,
+    "translate_tabs_to_spaces": true
+}

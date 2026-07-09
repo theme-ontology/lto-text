@@ -8,20 +8,11 @@ scope: text.ltotext
 
 contexts:
   main:
-    - match: '^Collection:.*$'
-      scope: entity.name.collection.ltotext
-
     - match: '^https://.*$'
       scope: markup.underline.link.ltotext
 
-    - match: '^([A-Za-z][A-Za-z0-9_-]*:).*$'
-      scope: entity.name.story.ltotext
-
-    - match: '^:: (Choice Themes|Major Themes|Minor Themes|Not Themes)$'
+    - match: '^:: (Title|Date|Description|References|Component Stories|Ratings|Choice Themes|Major Themes|Minor Themes|Not Themes|Parents|Examples|Aliases|Notes)$'
       scope: markup.heading.theme-section.ltotext
-
-    - match: '^:: .*'
-      scope: keyword.control.section.ltotext
 
     - match: '^=+$'
       scope: meta.separator.ltotext
@@ -31,6 +22,17 @@ contexts:
 
     - match: '<[^>]+>'
       scope: variable.parameter.reviewer.ltotext
+
+    - match: '^([^\[\{]+?)(\s*)(\[)([^\]]*)(\])(\s*)?(\{)(.*?)(\})?$'
+      scope: meta.theme-entry.ltotext
+      captures:
+        1: entity.name.theme.ltotext
+        3: punctuation.definition.description.begin.ltotext
+        4: comment.block.description.ltotext
+        5: punctuation.definition.description.end.ltotext
+        7: punctuation.definition.note.begin.ltotext
+        8: comment.block.note.braces.ltotext
+        9: punctuation.definition.note.end.ltotext
 
     - match: '^([^\[\{]+?)(\s*)(\[)([^\]]*)(\])(\s*)?(\{.*\})?$'
       scope: meta.theme-entry.ltotext

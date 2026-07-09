@@ -11,6 +11,9 @@ contexts:
     - match: '^Collection:.*$'
       scope: entity.name.collection.ltotext
 
+    - match: '^https://.*$'
+      scope: markup.underline.link.ltotext
+
     - match: '^([A-Za-z][A-Za-z0-9_-]*:).*$'
       scope: entity.name.story.ltotext
 
@@ -23,9 +26,6 @@ contexts:
     - match: '^=+$'
       scope: meta.separator.ltotext
 
-    - match: 'https?://\S+'
-      scope: markup.underline.link.ltotext
-
     - match: '\b[0-5](?=\s*<)'
       scope: constant.numeric.rating.ltotext
 
@@ -33,8 +33,10 @@ contexts:
       scope: variable.parameter.reviewer.ltotext
 
     - match: '^([^\[\{]+?)(\s*)(\[)([^\]]*)(\])(\s*)?(\{.*\})?$'
+      scope: meta.theme-entry.ltotext
       captures:
         1: entity.name.theme.ltotext
         3: punctuation.definition.description.begin.ltotext
         4: comment.block.description.ltotext
         5: punctuation.definition.description.end.ltotext
+        7: comment.block.note.braces.ltotext

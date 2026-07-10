@@ -11,7 +11,7 @@ contexts:
     - match: '^https://.*$'
       scope: markup.underline.link.ltotext
 
-    - match: '^:: (Title|Date|Description|References|Component Stories|Ratings|Choice Themes|Major Themes|Minor Themes|Not Themes|Parents|Examples|Aliases|Notes)$'
+    - match: '^:: (Title|Date|Description|References|Component Stories|Ratings|Choice Themes|Major Themes|Minor Themes|Not Themes|Parents|Examples|Aliases|Notes|Authors)$'
       scope: markup.heading.theme-section.ltotext
 
     - match: '^=+$'

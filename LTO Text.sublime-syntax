@@ -8,37 +8,146 @@ scope: text.ltotext
 
 contexts:
   main:
-    - match: '^https://.*$'
+    - include: urls
+    - include: collection-lines
+    - include: story-lines
+    - include: section-headings
+    - include: separators
+    - include: rating-entries
+    - include: theme-entries
+
+  urls:
+    - match: '^https?://.*$'
       scope: markup.underline.link.ltotext
 
-    - match: '^:: (Title|Date|Description|References|Component Stories|Ratings|Choice Themes|Major Themes|Minor Themes|Not Themes|Parents|Examples|Aliases|Notes|Authors)$'
-      scope: markup.heading.theme-section.ltotext
-
-    - match: '^=+$'
-      scope: meta.separator.ltotext
-
-    - match: '\b[0-5](?=\s*<)'
-      scope: constant.numeric.rating.ltotext
-
-    - match: '<[^>]+>'
-      scope: variable.parameter.reviewer.ltotext
-
-    - match: '^([^\[\{]+?)(\s*)(\[)([^\]]*)(\])(\s*)?(\{)(.*?)(\})?$'
-      scope: meta.theme-entry.ltotext
+  collection-lines:
+    - match: '^(Collection:)(\s*)(.+)$'
       captures:
-        1: entity.name.theme.ltotext
-        3: punctuation.definition.description.begin.ltotext
-        4: comment.block.description.ltotext
-        5: punctuation.definition.description.end.ltotext
-        7: punctuation.definition.note.begin.ltotext
-        8: comment.block.note.braces.ltotext
-        9: punctuation.definition.note.end.ltotext
+        1: keyword.declaration.collection.ltotext
+        3: entity.name.collection.ltotext
 
-    - match: '^([^\[\{]+?)(\s*)(\[)([^\]]*)(\])(\s*)?(\{.*\})?$'
-      scope: meta.theme-entry.ltotext
+  story-lines:
+    - match: '^([A-Za-z][A-Za-z0-9_-]*)(:)(\s*)(.+)$'
       captures:
-        1: entity.name.theme.ltotext
-        3: punctuation.definition.description.begin.ltotext
-        4: comment.block.description.ltotext
-        5: punctuation.definition.description.end.ltotext
-        7: comment.block.note.braces.ltotext
+        1: storage.type.story-kind.ltotext
+        2: punctuation.separator.key-value.ltotext
+        4: entity.name.story.ltotext
+
+  section-headings:
+    - match: '^(::)(\s*)(Choice Themes|Major Themes|Minor Themes|Not Themes)\s*$'
+      captures:
+        1: punctuation.definition.heading.ltotext
+        3: markup.heading.theme-section.ltotext
+
+    - match: '^(::)(\s*)(Title|Date|Description|References|Component Stories|Related Stories|Ratings|Parents|Examples|Aliases|Notes|Authors)\s*$'
+      captures:
+        1: punctuation.definition.heading.ltotext
+        3: keyword.control.section.ltotext
+
+    - match: '^::\s+.*$'
+      scope: keyword.control.section.ltotext
+
+  separators:
+    - match: '^={3,}\s*$'
+      scope: meta.separator.ltotext punctuation.separator.ltotext
+
+  rating-entries:
+    # Supports:
+    # 5 <paul>
+    # 5 <paul> [optional rating note]
+    - match: '^(\s*)([0-5])(?=\s*<)'
+      captures:
+        2: constant.numeric.rating.ltotext
+      push: rating-after-score
+
+  rating-after-score:
+    - match: '\s+'
+
+    - match: '<'
+      scope: punctuation.section.angle.begin.rating.ltotext
+      push: rating-reviewer
+
+    - match: '\['
+      scope: punctuation.section.brackets.begin.rating.ltotext
+      push: rating-note
+
+    - match: '$'
+      pop: true
+
+  rating-reviewer:
+    - meta_content_scope: entity.name.reviewer.ltotext
+
+    - match: '>'
+      scope: punctuation.section.angle.end.rating.ltotext
+      pop: true
+
+    - match: '$'
+      pop: true
+
+  rating-note:
+    - meta_content_scope: comment.block.rating-note.ltotext
+
+    - match: '\]'
+      scope: punctuation.section.brackets.end.rating.ltotext
+      pop: true
+
+    - match: '$'
+      pop: true
+
+  theme-entries:
+    # Supports:
+    # theme [description]
+    # theme <qualifier>[description]
+    # theme [description]{note}
+    # theme <qualifier>[description]{note}
+    - match: '^([^<\[\{\n]+?)(?=\s*(?:<[^>\n]+>)?\[)'
+      scope: entity.name.theme.ltotext
+      push: theme-after-name
+
+  theme-after-name:
+    - match: '\s+'
+
+    - match: '<'
+      scope: punctuation.section.angle.begin.ltotext
+      push: theme-qualifier
+
+    - match: '\['
+      scope: punctuation.section.brackets.begin.ltotext
+      push: theme-description
+
+    - match: '\{'
+      scope: punctuation.section.block.begin.ltotext
+      push: theme-note
+
+    - match: '$'
+      pop: true
+
+  theme-qualifier:
+    - meta_content_scope: entity.name.theme.qualifier.ltotext
+
+    - match: '>'
+      scope: punctuation.section.angle.end.ltotext
+      pop: true
+
+    - match: '$'
+      pop: true
+
+  theme-description:
+    - meta_content_scope: comment.block.description.ltotext
+
+    - match: '\]'
+      scope: punctuation.section.brackets.end.ltotext
+      pop: true
+
+    - match: '$'
+      pop: true
+
+  theme-note:
+    - meta_content_scope: comment.block.note.braces.ltotext
+
+    - match: '\}'
+      scope: punctuation.section.block.end.ltotext
+      pop: true
+
+    - match: '$'
+      pop: true

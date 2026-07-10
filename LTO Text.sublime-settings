@@ -4,5 +4,8 @@
     "spell_check": true,
     "rulers": [78],
     "tab_size": 4,
-    "translate_tabs_to_spaces": true
+    "translate_tabs_to_spaces": true,
+    "match_brackets": false,
+    "auto_match_enabled": true,
+    "match_tags": false
 }

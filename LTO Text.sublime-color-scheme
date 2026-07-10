@@ -1,127 +1,120 @@
 {
     "name": "LTO Text",
-    "author": "Paul S. and Mikael O., based on Aethra by Pavel Vlasikhin",
+    "author": "Paul Sheridan and Mikael Onsjö, based on Aethra by Pavel Vlasikhin",
     "variables": {
         "black": "#000000",
-        "dark_background": "hsl(210, 15%, 22%)",
-        "dark_foreground": "#e0e0e0",
-        "dark_blue": "#5f87af",
-        "dark_blue2": "#81a2be",
-        "dark_green": "#87af87",
-        "dark_grey": "#a0a0a0",
-        "dark_orange": "#d7af5f",
-        "dark_red": "#cc6666",
-        "dark_purple": "#b294bb",
+        "background": "hsl(210, 15%, 22%)",
+        "foreground": "#e0e0e0",
+        "blue": "#5f87af",
+        "blue2": "#81a2be",
+        "green": "#87af87",
+        "grey": "#a0a0a0",
+        "orange": "#d7af5f",
+        "red": "#cc6666",
+        "purple": "#b294bb",
         "white": "#ffffff"
     },
     "globals": {
-        "foreground": "var(dark_foreground)",
-        "background": "var(dark_background)",
-        "caret": "var(dark_orange)",
+        "foreground": "var(foreground)",
+        "background": "var(background)",
+        "caret": "var(orange)",
         "line_highlight": "color(var(white) alpha(0.1))",
-        "selection": "color(var(dark_blue) alpha(0.3))",
-        "selection_border": "var(dark_blue)",
-        "inactive_selection": "color(var(dark_blue) alpha(0.2))",
-        "misspelling": "var(dark_red)",
+        "selection": "color(var(blue) alpha(0.3))",
+        "selection_border": "var(blue)",
+        "inactive_selection": "color(var(blue) alpha(0.2))",
+        "misspelling": "var(red)",
         "shadow": "color(var(black) alpha(0.3))",
-        "active_guide": "var(dark_blue2)",
-        "stack_guide": "color(var(dark_blue2) alpha(0.5))",
-        "highlight": "var(dark_orange)",
-        "find_highlight_foreground": "var(dark_background)",
-        "find_highlight": "var(dark_orange)",
-        "brackets_options": "bold",
-        "brackets_foreground": "var(dark_blue2)",
-        "bracket_contents_options": "bold",
-        "bracket_contents_foreground": "var(dark_blue2)"
+        "active_guide": "var(blue)",
+        "stack_guide": "color(var(blue2) alpha(0.5))",
+        "highlight": "var(orange)",
+        "find_highlight_foreground": "var(background)",
+        "find_highlight": "var(orange)"
     },
     "rules": [
         {
-            "name": "Comment",
-            "scope": "comment, punctuation.definition.comment",
-            "foreground": "var(dark_grey)",
-            "font_style": "italic"
+            "name": "LTO collection label",
+            "scope": "keyword.declaration.collection.ltotext",
+            "foreground": "var(blue)"
         },
         {
-            "name": "String",
-            "scope": "string - string.regexp",
-            "foreground": "var(dark_green)"
+            "name": "LTO collection name",
+            "scope": "entity.name.collection.ltotext",
+            "foreground": "var(green)"
         },
         {
-            "name": "Number",
-            "scope": "constant.numeric",
-            "foreground": "var(dark_orange)"
+            "name": "LTO story kind",
+            "scope": "storage.type.story-kind.ltotext",
+            "foreground": "var(blue)"
         },
         {
-            "name": "Keyword",
-            "scope": "keyword - keyword.operator, keyword.operator.word",
-            "foreground": "var(dark_blue)"
-        },
-        {
-            "name": "Variable parameter",
-            "scope": "variable.parameter",
-            "foreground": "var(dark_orange)",
-            "font_style": "italic"
-        },
-        {
-            "name": "Invalid",
-            "scope": "invalid",
-            "foreground": "var(dark_foreground)",
-            "background": "var(dark_red)"
-        },
-        {
-            "name": "LTO story entry / Setext heading",
+            "name": "LTO story title",
             "scope": "entity.name.story.ltotext",
-            "foreground": "var(dark_green)"
-        },
-        {
-            "name": "LTO theme section",
-            "scope": "markup.heading.theme-section.ltotext",
-            "foreground": "var(dark_blue)"
+            "foreground": "var(green)"
         },
         {
             "name": "LTO section",
-            "scope": "keyword.control.section.ltotext",
-            "foreground": "var(dark_blue)"
+            "scope": "keyword.control.section.ltotext, markup.heading.theme-section.ltotext",
+            "foreground": "var(blue)"
         },
         {
-            "name": "LTO theme name",
-            "scope": "entity.name.theme.ltotext",
-            "foreground": "var(dark_orange)"
+            "name": "LTO theme name and qualifier",
+            "scope": "entity.name.theme.ltotext, entity.name.theme.qualifier.ltotext",
+            "foreground": "var(orange)"
+        },
+        {
+            "name": "LTO delimiters",
+            "scope": "punctuation.section.angle.ltotext, punctuation.section.brackets.ltotext, punctuation.section.block.ltotext",
+            "foreground": "var(blue)"
         },
         {
             "name": "LTO description",
             "scope": "comment.block.description.ltotext",
-            "foreground": "var(dark_grey)"
+            "foreground": "var(foreground)"
+        },
+        {
+            "name": "LTO discussion note",
+            "scope": "comment.block.note.braces.ltotext",
+            "foreground": "var(foreground)"
         },
         {
             "name": "LTO rating",
             "scope": "constant.numeric.rating.ltotext",
-            "foreground": "var(dark_orange)"
-        },
-        {
-            "name": "LTO reviewer tag",
-            "scope": "variable.parameter.reviewer.ltotext",
-            "foreground": "var(dark_blue2)"
+            "foreground": "var(blue2)"
         },
         {
             "name": "LTO link",
             "scope": "markup.underline.link.ltotext",
-            "foreground": "var(dark_purple)"
-        },
-        {
-            "name": "LTO bracket punctuation",
-            "scope": "punctuation.definition.description.ltotext, punctuation.definition.note.begin.ltotext, punctuation.definition.note.end.ltotext",
-            "foreground": "var(dark_blue2)"
+            "foreground": "var(purple)"
         },
         {
             "name": "LTO separator",
-            "scope": "meta.separator.ltotext",
-            "foreground": "var(dark_grey)"
+            "scope": "meta.separator.ltotext, punctuation.separator.ltotext",
+            "foreground": "var(grey)"
         },
         {
-            "name": "LTO brace note",
-            "scope": "comment.block.note.braces.ltotext",
-            "foreground": "var(dark_grey)"
+            "name": "LTO delimiter punctuation",
+            "scope": "punctuation.section.angle.begin.ltotext, punctuation.section.angle.end.ltotext, punctuation.section.brackets.begin.ltotext, punctuation.section.brackets.end.ltotext, punctuation.section.block.begin.ltotext, punctuation.section.block.end.ltotext, punctuation.definition.annotation.begin.ltotext, punctuation.definition.annotation.end.ltotext, punctuation.definition.description.begin.ltotext, punctuation.definition.description.end.ltotext, punctuation.definition.note.begin.ltotext, punctuation.definition.note.end.ltotext",
+            "foreground": "var(blue2)"
+        },
+        {
+            "name": "LTO active delimiter underline",
+            "scope": "meta.active-delimiter.ltotext",
+            "foreground": "var(blue2)"
+        },
+        {
+            "name": "LTO rating reviewer",
+            "scope": "entity.name.reviewer.ltotext",
+            "foreground": "var(foreground)"
+        },
+        {
+            "name": "LTO rating delimiters",
+            "scope": "punctuation.section.angle.begin.rating.ltotext, punctuation.section.angle.end.rating.ltotext, punctuation.section.brackets.begin.rating.ltotext, punctuation.section.brackets.end.rating.ltotext",
+            "foreground": "var(blue2)"
+        },
+        {
+            "name": "LTO rating note",
+            "scope": "comment.block.rating-note.ltotext",
+            "foreground": "var(foreground)"
         }
     ]
 }
